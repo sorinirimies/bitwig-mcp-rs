@@ -4,6 +4,35 @@ All notable changes to this project are documented here. It is generated from
 [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org) — do not edit it by hand.
 
+## [0.2.5](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.4...v0.2.5) — 2026-12-09
+
+### 🐛 Bug fixes
+
+- **capture:** A scene capture no longer sends Play after the launch, which toggled the transport off ([`3a39bc8`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/3a39bc81ca8fa5c907d2b40cb2dbd0a209e87ef3))
+- **deny:** Ignore RUSTSEC-2026-0543 for transitive chrono ([`9fe8ae3`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/9fe8ae3c9bf43bd1e65d87c482c7f9f211c9d662))
+
+### 📦 Dependencies
+
+- Nightly cargo update 2026-12-09 ([`17051ac`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/17051acbb91019b70f2c94e130753c527b485e95))
+- Nightly cargo update 2026-12-05 ([`5bfb758`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/5bfb758af337229423d7df6e3e207958184b8618))
+- Nightly cargo update 2026-12-03 ([`947b70e`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/947b70ebd69c41aae44d597596246ee0c53b0976))
+- Nightly cargo update 2026-12-01 ([`c5875a4`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/c5875a4ea8eadecf5bc353b3384d58a8ff4e1b22))
+- Nightly cargo update 2026-11-27 ([`e1b756b`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/e1b756b2cb89248b8faec5c78d2fccbeb89827b5))
+- Nightly cargo update 2026-11-26 ([`8dab28b`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/8dab28bbdafa827508efc095aa88bb40dfcbdec5))
+- Nightly cargo update 2026-11-24 ([`e9bfd17`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/e9bfd1704103992707fdd0cc8a33524eca1f1505))
+- Nightly cargo update 2026-11-17 ([`c56f3d4`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/c56f3d48357e18d1b04efc660d1cc9373f61d6aa))
+- Nightly cargo update 2026-11-14 ([`274999e`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/274999e46d0c11a28fac51b9b8b0cd62a2ed1955))
+- Nightly cargo update 2026-11-13 ([`c4449f6`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/c4449f61f57a3334a2cb0bff6550d83478bed957))
+
+### 🔄 CI and release
+
+- Exempt the Codeberg mirror from the workflow parity tests ([`3566b6c`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/3566b6c41c3b481884812d3b1a859cb248e7c101))
+- Skip the Git LFS pre-push check when mirroring to Codeberg ([`318a38b`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/318a38b18a58b9d949948bc464c4e3619e25e494))
+- Mirror the default branch and tags to Codeberg ([`56866d6`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/56866d685678699098059026d4d235dea4bbf6a9))
+- Run macOS nightly in macos.yml, not on every push ([`fb53169`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/fb531694ea81379bf2bbe7182ca57255ab1689f3))
+- Move the nightly failure notice into scripts/ci/notify_failure.nu ([`88446db`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/88446db4b4fdc263a9856cd474d515b337494b4d))
+- Open an issue when the nightly fails; fix header comment ([`5bbb4f8`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/5bbb4f835dc4f20c4ecddcd67219916cd6ba310d))
+
 ## [0.2.4](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.3...v0.2.4) — 2026-11-13
 
 ### ♻️ Refactor
@@ -14,7 +43,7 @@ All notable changes to this project are documented here. It is generated from
 
 - Bump rebuilds the bundled extension and the gate checks the fuzz crate, both covered by nu tests ([`1d8dd21`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/1d8dd21145061b87e2a8c3b84b5b3157dd0f9f74))
 
-## [0.2.2](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.1...v0.2.2) — 2026-11-12
+## [0.2.3](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.1...v0.2.3) — 2026-11-12
 
 ### 📚 Documentation
 
