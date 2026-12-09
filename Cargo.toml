@@ -16,7 +16,7 @@ homepage = "https://github.com/sorinirimies/bitwig-mcp-rs"
 # Shared dependency versions live here; crates use `dep = { workspace = true }`.
 anyhow = "1"
 dirs = "6"
-rmcp = { version = "3.9", features = ["server", "macros", "schemars", "transport-io"] }
+rmcp = { version = "3.13", features = ["server", "macros", "schemars", "transport-io"] }
 rosc = "0.11"
 schemars = "1"
 serde = { version = "1", features = ["derive"] }
