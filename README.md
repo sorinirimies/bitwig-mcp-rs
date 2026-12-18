@@ -79,7 +79,8 @@ for the OSC backend `--send-port` (8000), `--listen-port` (9000), `--resolution`
   (`set_song_plan`) in one call.
 * **Sound:** `insert_device`, `insert_chain`, `create_return` (a reverb or delay bus with its
   sends), `build_drum_kit` (also effects on single pads, e.g. a gated snare), `list_devices`,
-  `set_device_param` and `set_device_params` (by name, several at once).
+  `set_device_param` and `set_device_params` (by name, several at once). `list_devices` groups
+  known devices by kind and keeps Bitwig browser order within each kind.
 * **Mix and master:** `set_track` (volume or `volume_db`, pan, mute, solo, arm, sends),
   `get_meters`, `master_chain` (EQ-5, Compressor, Peak Limiter), `capture_audio` (records the
   output and reports LUFS and true peak).

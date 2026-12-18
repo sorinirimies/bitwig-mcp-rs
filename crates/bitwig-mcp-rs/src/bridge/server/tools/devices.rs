@@ -360,7 +360,7 @@ impl BridgeServer {
                 other_names.len()
             ))
         };
-        known.sort_by_key(|i| i["kind"].as_str().unwrap_or_default().to_owned());
+        known.sort_by_cached_key(|i| i["kind"].as_str().unwrap_or_default().to_owned());
         out(&json!({
             "total_in_browser": r["total"],
             "bitwig_devices": known,
@@ -445,6 +445,70 @@ impl BridgeServer {
 mod tests {
     use super::*;
     use crate::bridge::server::testkit::{rig, sent};
+
+    #[tokio::test]
+    async fn list_devices_keeps_browser_order_within_kind_and_filters_presets() {
+        let (port, _) = crate::bridge::client::fake::spawn(|req| match req["cmd"].as_str() {
+            Some("get_project") => Ok(json!({"tracks": [{"bank": "main", "index": 0, "name": "Drums"}]})),
+            Some("list_browser") => Ok(json!({
+                "total": 7,
+                "names": ["Polymer", "Compressor", "Organ", "Sampler", "Reverb", "Mystery Pad", "v8 Kick"]
+            })),
+            _ => Err("unexpected request".into()),
+        }).await;
+        let s = BridgeServer::new(
+            Arc::new(Bridge::new("127.0.0.1", port)),
+            std::env::temp_dir().join("bwmcp-no-profiles"),
+        );
+        let list = |query: Option<&str>| ListDevicesArgs {
+            query: query.map(str::to_owned),
+            content_type: None,
+            max: None,
+        };
+        let all: Json =
+            serde_json::from_str(&s.list_devices(Parameters(list(None))).await.expect("list"))
+                .expect("JSON");
+        let names: Vec<_> = all["bitwig_devices"]
+            .as_array()
+            .expect("devices")
+            .iter()
+            .map(|v| v["name"].as_str().expect("name"))
+            .collect();
+        assert_eq!(
+            names,
+            [
+                "Compressor",
+                "Reverb",
+                "v8 Kick",
+                "Polymer",
+                "Organ",
+                "Sampler"
+            ]
+        );
+        assert_eq!(all["total_in_browser"], 7);
+        assert_eq!(
+            all["presets_and_plugins"],
+            "1 presets and plugins; pass query to search them"
+        );
+
+        let filtered: Json = serde_json::from_str(
+            &s.list_devices(Parameters(list(Some("PaD"))))
+                .await
+                .expect("list"),
+        )
+        .expect("JSON");
+        assert_eq!(filtered["bitwig_devices"], json!([]));
+        assert_eq!(filtered["presets_and_plugins"], json!(["Mystery Pad"]));
+
+        let empty: Json = serde_json::from_str(
+            &s.list_devices(Parameters(list(Some("not-present"))))
+                .await
+                .expect("list"),
+        )
+        .expect("JSON");
+        assert_eq!(empty["bitwig_devices"], json!([]));
+        assert_eq!(empty["presets_and_plugins"], json!([]));
+    }
 
     #[tokio::test]
     async fn insert_chain_loads_devices_in_order_and_sets_params() {
