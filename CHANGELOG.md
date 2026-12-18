@@ -4,6 +4,39 @@ All notable changes to this project are documented here. It is generated from
 [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org) — do not edit it by hand.
 
+## [0.2.6](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.5...v0.2.6) — 2026-12-18
+
+### ⚡ Performance
+
+- Cache device kind sort keys ([`5298636`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/5298636c54c7eb03645131a8d3ea5275eba40141))
+
+### 🧪 Tests
+
+- Remotes list includes gitea-microlab ([`83a01ff`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/83a01ffb1b4ebf5dca5fa3f4d746a23a49f04b77))
+
+### 📦 Dependencies
+
+- Nightly cargo update 2026-12-18 ([`5ec4ebd`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/5ec4ebd98158c0a6a2d3c9b64eaf712091da4b9a))
+- Nightly cargo update 2026-12-16 ([`7732293`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/773229311dba2930add22387c4ed856f59604d23))
+- Nightly cargo update 2026-12-15 ([`d04aada`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/d04aadaab8fe08385bfb4c0cb4cef166dd6c4b4a))
+- Nightly cargo update 2026-12-14 ([`bebb0c8`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/bebb0c8e6d47a074d6d52b5fa1b6e93b06840281))
+- Nightly cargo update 2026-12-12 ([`1147baf`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/1147bafbd6d07a047f7d16bbc78342b75ed7dc3a))
+- Nightly cargo update 2026-12-11 ([`b823e01`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/b823e01e8832ad6248d7e134d0593d7f783902b9))
+- Nightly cargo update 2026-12-10 ([`3bcfd7a`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/3bcfd7a2ee72440460dd9079306ddd6686f1b42a))
+
+### 📦 Build
+
+- Add gitea-microlab remote to justfile and remotes script ([`915cebd`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/915cebd9e540de0d8777bb9eba7c8e4e212d71ff))
+
+### 🔄 CI and release
+
+- Bump actions/setup-java from 5 to 6 ([`d9451d2`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/d9451d21ad46809cce1a9b797970bd08771538eb))
+- Cancel superseded runs (concurrency group) ([`5ad4cce`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/5ad4cce61422451c922228bc2c2c03480eae3a03))
+
+### 🔧 Chores
+
+- **license:** Dual license under MIT OR Apache-2.0 ([`0a25f63`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/0a25f63cf3b8117474f8cbfd905e1eb3693be5ca))
+
 ## [0.2.5](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.4...v0.2.5) — 2026-12-09
 
 ### 🐛 Bug fixes
@@ -43,7 +76,7 @@ All notable changes to this project are documented here. It is generated from
 
 - Bump rebuilds the bundled extension and the gate checks the fuzz crate, both covered by nu tests ([`1d8dd21`](https://github.com/sorinirimies/bitwig-mcp-rs/commit/1d8dd21145061b87e2a8c3b84b5b3157dd0f9f74))
 
-## [0.2.3](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.1...v0.2.3) — 2026-11-12
+## [0.2.2](https://github.com/sorinirimies/bitwig-mcp-rs/compare/v0.2.1...v0.2.2) — 2026-11-12
 
 ### 📚 Documentation
 
